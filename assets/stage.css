@@ -1,0 +1,45 @@
+/* stage.css: layout for scroll-driven scenes. Pair with stage.js. */
+:root { --gut: 16px; --e: cubic-bezier(.22, 1, .36, 1); }
+@media (min-width: 900px) { :root { --gut: 32px; } }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; overflow-x: clip; }
+#gl { position: fixed; inset: 0; width: 100%; height: 100lvh; display: block; z-index: 0; }
+html:not(.calm) :is(#gl, [data-ride]) { transform: translateY(var(--ride, 0)); }
+main { position: relative; z-index: 1; }
+/* Giant words behind the object: a <div class="behind" aria-hidden="true"> beside the canvas, which must be left transparent. */
+.behind { position: fixed; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+
+/* --h is scene length in % of a screen: 300 = three screens. */
+.scene { position: relative; min-height: 100svh; }
+html:not(.js) .stage { padding-top: 96px; }
+.js .scene { height: calc(var(--h, 200) * 1svh); }
+.stage { position: relative; min-height: 100svh; }
+/* Each scene starts while the one before it is still pinned: no idle screen in between. */
+.js:not(.calm) .scene + .scene { margin-top: -100svh; }
+.js:not(.calm) .scene.off .stage { visibility: hidden; }
+.js .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+
+/* Captions. Without JS they simply stack. With JS, stage.js sets --in, --out (0..1). */
+.cap { padding: var(--gut); }
+.js:not(.calm) .cap { position: absolute; left: 0; bottom: 64px; padding: 0 var(--gut); }
+.js:not(.calm) .cap.top { bottom: auto; top: 92px; }
+/* Hidden by opacity, not visibility, so screen readers and the Tab key still reach every caption. */
+.js:not(.calm) [data-show] { pointer-events: none; opacity: calc(var(--in, 0) * (1 - var(--out, 0))); }
+/* Scenes lie over each other, so only controls take the pointer. Mark your own touch areas data-touch. */
+.js:not(.calm) .scene, .js:not(.calm) .stage { pointer-events: none; }
+.js:not(.calm) [data-show].on :is(a, button, input, select, textarea, label, summary, [tabindex]), .js:not(.calm) .stage > :is(button, [data-touch]) { pointer-events: auto; }
+
+/* Calm mode: one still screen per scene, captions stacked in reading order. */
+.calm .scene { height: auto; }
+.calm .stage { position: relative; height: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: 24px; padding-block: 96px 64px; }
+.calm .cap { position: static; padding-block: 0; }
+.calm .cap.top { margin-bottom: auto; }
+.calm *, .calm *::before, .calm *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.skip { position: fixed; left: 8px; top: -80px; z-index: 99; padding: 12px 16px; background: #fff; color: #000; }
+.skip:focus { top: 8px; }
+
+@media print { #gl { display: none; } .scene, .stage { height: auto !important; min-height: 0 !important; position: static !important; } .cap, [data-show] { position: static !important; opacity: 1 !important; } }
+/* Several captions share a still screen in calm mode, so set them smaller. */
+.calm .stage:has(.cap ~ .cap) :is(h1, h2) { font-size: clamp(34px, 4.4vw, 72px); }
