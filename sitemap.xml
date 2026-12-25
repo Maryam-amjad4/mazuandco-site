@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mazuandco.vercel.app/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mazuandco.vercel.app/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mazuandco.vercel.app/books</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mazuandco.vercel.app/books/big-ocean-adventure</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mazuandco.vercel.app/books/big-bug-adventure</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mazuandco.vercel.app/books/big-dinosaur-adventure</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mazuandco.vercel.app/books/my-first-dinosaur-coloring-book</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mazuandco.vercel.app/books/construction-vehicles-coloring-book</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mazuandco.vercel.app/books/monster-truck-coloring-book</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mazuandco.vercel.app/color</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mazuandco.vercel.app/free</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mazuandco.vercel.app/about</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>
